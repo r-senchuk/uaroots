@@ -10,7 +10,7 @@ const exportArg = options.find((arg) => !arg.startsWith("--")) ?? "out";
 const exportRoot = resolve(root, exportArg);
 const functionPath = join(root, "infra/cloudfront/seo-viewer-request.v1.js");
 const sitemapExpected = [
-  "/", "/routes/", "/about/", "/imprint/", "/privacy/",
+  "/", "/routes/", "/about/", "/packages/", "/imprint/", "/privacy/",
   "/routes/lviv-hannover/", "/routes/lviv-celle/", "/routes/ivano-frankivsk-wolfsburg/",
   "/routes/dolyna-celle/", "/routes/celle-dolyna/", "/routes/dolyna-wolfsburg/",
   "/routes/wolfsburg-dolyna/", "/routes/dolyna-braunschweig/", "/routes/braunschweig-dolyna/",
@@ -25,7 +25,6 @@ const legacyRedirects = {
   contact: "/about/",
   contacts: "/about/",
   carriers: "/routes/",
-  packages: "/about/",
   gallery: "/",
 };
 
@@ -49,7 +48,7 @@ function sitemapPaths() {
       `sitemap has an unexpected URL: ${url}`);
     return parsed.pathname;
   });
-  assert(paths.length === 27, `expected the reviewed 27 sitemap URLs; found ${paths.length}`);
+  assert(paths.length === 28, `expected the reviewed 28 sitemap URLs; found ${paths.length}`);
   assert(new Set(paths).size === paths.length, "sitemap contains duplicate document paths");
   assert([...paths].sort().join("\n") === [...sitemapExpected].sort().join("\n"),
     "sitemap paths differ from the reviewed commercial/export document set");

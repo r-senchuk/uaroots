@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/") },
     { url: absoluteUrl("/routes/") },
     { url: absoluteUrl("/about/") },
+    { url: absoluteUrl("/packages/") },
     { url: absoluteUrl("/imprint/") },
     { url: absoluteUrl("/privacy/") },
     { url: absoluteUrl("/guides/perevezennya-velosypeda/") },

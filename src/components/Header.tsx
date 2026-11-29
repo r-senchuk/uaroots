@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 
 const nav = [
   { label: "Маршрути", href: "/routes/" },
+  { label: "Посилки", href: "/packages/" },
   { label: "Про UARoute", href: "/about/" },
 ];
 

@@ -10,20 +10,18 @@ var SEO_REDIRECTS = {
   '/contacts/': '/about/',
   '/carriers': '/routes/',
   '/carriers/': '/routes/',
-  '/packages': '/about/',
-  '/packages/': '/about/',
   '/gallery': '/',
   '/gallery/': '/',
   '/contact/index.html': '/about/',
   '/contacts/index.html': '/about/',
   '/carriers/index.html': '/routes/',
-  '/packages/index.html': '/about/',
   '/gallery/index.html': '/'
 };
 var SEO_DOCUMENTS = {
   "/": "/index.html",
   "/routes/": "/routes/index.html",
   "/about/": "/about/index.html",
+  "/packages/": "/packages/index.html",
   "/imprint/": "/imprint/index.html",
   "/privacy/": "/privacy/index.html",
   "/guides/perevezennya-velosypeda/": "/guides/perevezennya-velosypeda/index.html",

@@ -344,6 +344,33 @@ export function imprintPageLd(title: string, description: string) {
   };
 }
 
+export function packagesPageLd(title: string, description: string) {
+  const canonical = absoluteUrl("/packages/");
+  const websiteId = `${siteConfig.domain}/#website`;
+  const operatorId = `${business.website}#operator`;
+  const orgId = `${siteConfig.domain}/#organization`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      websiteLdNode(),
+      operatorLdNode(),
+      brandOrganizationLdNode(),
+      {
+        "@type": "WebPage",
+        "@id": `${canonical}#webpage`,
+        url: canonical,
+        name: title,
+        description,
+        inLanguage: "uk",
+        isPartOf: { "@id": websiteId },
+        publisher: { "@id": operatorId },
+        about: { "@id": orgId },
+      },
+    ],
+  };
+}
+
 export function guideArticleLd(options: {
   title: string;
   description: string;

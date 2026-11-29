@@ -57,7 +57,7 @@ const routes = [
   ["ivano-frankivsk-hannover", "Івано-Франківськ", "Ганновер", true, "Hannover Hbf ZOB"],
   ["hannover-ivano-frankivsk", "Ганновер", "Івано-Франківськ", true, "Hannover Hbf ZOB"],
 ] as const;
-const mainPages = ["/", "/routes/", "/about/", "/imprint/", "/privacy/"];
+const mainPages = ["/", "/routes/", "/about/", "/packages/", "/imprint/", "/privacy/"];
 const guidePages = ["/guides/perevezennya-velosypeda/"];
 const editorialRoutes = ["lviv-hamburg", "lviv-berlin"] as const;
 const hubs = [
@@ -112,7 +112,7 @@ function fixture() {
     const name = path === "/" ? "home" : path.slice(1, -1);
     const heading = path === "/" || path === "/routes/"
       ? "Поїздки між Україною та Німеччиною"
-      : path === "/imprint/" ? "Вихідні дані" : path === "/privacy/" ? "Політика конфіденційності" : name;
+      : path === "/packages/" ? "Посилки та передачі" : path === "/imprint/" ? "Вихідні дані" : path === "/privacy/" ? "Політика конфіденційності" : name;
     const homeStructuredData = path === "/" ? '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://uaroute.com/#website","url":"https://uaroute.com","publisher":{"@id":"https://crewbravo.com/#operator"}}</script>' : "";
     const body = `<h1>${heading}</h1><p>${path === "/imprint/" || path === "/privacy/" ? legal : "UARoute"}</p>${homeStructuredData}`;
     const links = path === "/routes/"
@@ -240,7 +240,7 @@ function fixture() {
   }
 
   const redirects: Record<string, string> = {
-    contact: "/about/", contacts: "/about/", carriers: "/routes/", packages: "/about/", gallery: "/",
+    contact: "/about/", contacts: "/about/", carriers: "/routes/", gallery: "/",
   };
   for (const [slug, destination] of Object.entries(redirects)) {
     write(root, `${slug}/index.html`, `<meta http-equiv="refresh" content="0;url=${destination}"><script>location.replace('${destination}')</script>`);

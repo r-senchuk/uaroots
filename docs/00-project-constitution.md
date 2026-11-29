@@ -791,7 +791,7 @@ For Milestone 1, do NOT build:
 - multi-carrier comparison UI;
 - AI chatbot;
 - map platform;
-- full parcel workflow;
+- full parcel workflow; *(Owner P2 scope update, 2026-11-29: a standalone `/packages/` informational and transient WhatsApp parcel-inquiry page is authorized based on operator-confirmed terms — bidirectional UA ↔ DE/AT, Nova Poshta drop-off in Ukraine without publishing a specific drop-off town, route-based handover, individual pricing, permitted items including bicycles, Viber/WhatsApp confirmation. Parcels remain strictly decoupled from passenger `BookingWidget`, passenger UTM/referral contracts, analytics PII, and M2 seat inventory.)*
 - large city-page system;
 - large article CMS.
 

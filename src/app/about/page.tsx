@@ -120,14 +120,22 @@ export default function AboutPage() {
                   Підготуйте міста відправлення й отримання, опис вмісту, кількість пакунків, приблизну вагу та розміри.
                   До відправлення уточніть у перевізника, чи приймуть ваші речі, як їх передати, повну вартість і порядок отримання.
                 </p>
-                <a
-                  href="https://www.4k-koval.com/packages"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 inline-flex min-h-11 items-center type-button text-primary link-underline"
-                >
-                  Посилки: інформація на сайті перевізника ↗
-                </a>
+                <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                  <Link
+                    href="/packages/"
+                    className="inline-flex min-h-11 items-center type-button text-primary link-underline"
+                  >
+                    Підготувати запит про посилку →
+                  </Link>
+                  <a
+                    href="https://www.4k-koval.com/packages"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center type-button text-primary link-underline"
+                  >
+                    Посилки: інформація на сайті перевізника ↗
+                  </a>
+                </div>
               </div>
             </div>
           </section>

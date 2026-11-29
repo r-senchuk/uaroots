@@ -10,9 +10,12 @@ import {
   buildCandidateInquiryTarget,
   buildInquiryMessage,
   buildInquiryTarget,
+  buildParcelInquiryMessage,
+  buildParcelInquiryUrl,
   createLeadId,
   formatTravelDate,
   localTodayISO,
+  resolveParcelDesk,
   validateInquiry,
 } from "./whatsapp";
 
@@ -441,5 +444,36 @@ describe("helpers", () => {
     resetAttributionForTests();
     vi.unstubAllEnvs();
     vi.unstubAllGlobals();
+  });
+
+  it("builds decoupled parcel inquiry messages and routes to DE or AT desk", () => {
+    expect(resolveParcelDesk("ua-de")?.whatsapp).toBe("380509786330");
+    expect(resolveParcelDesk("de-ua")?.whatsapp).toBe("380509786330");
+    expect(resolveParcelDesk("ua-at")?.whatsapp).toBe("380630792000");
+    expect(resolveParcelDesk("at-ua")?.whatsapp).toBe("380630792000");
+
+    const deInput = {
+      direction: "ua-de" as const,
+      originPlace: "Івано-Франківськ",
+      destinationPlace: "Ганновер",
+      packageCount: 2,
+      weightOrSize: "~12 кг",
+      description: "Коробка з особистими речами",
+    };
+    const msg = buildParcelInquiryMessage(deInput, "UR-PARCEL1234");
+    expect(msg).toContain("Посилка (Україна → Німеччина)");
+    expect(msg).toContain("Звідки: Івано-Франківськ");
+    expect(msg).toContain("Куди: Ганновер");
+    expect(msg).toContain("Кількість пакунків: 2");
+    expect(msg).toContain("Вага / розміри: ~12 кг");
+    expect(msg).toContain("Вміст: Коробка з особистими речами");
+    expect(msg).toContain("Сторінка: https://uaroute.com/packages/");
+    expect(msg).toContain("Код: UR-PARCEL1234");
+    expect(msg).toContain("не підтвердження приймання чи доставки");
+
+    const deUrl = buildParcelInquiryUrl(deInput, "UR-PARCEL1234");
+    expect(deUrl).toMatch(/^https:\/\/wa\.me\/380509786330\?text=/);
+    const atUrl = buildParcelInquiryUrl({ ...deInput, direction: "ua-at", destinationPlace: "Відень" }, "UR-PARCEL1234");
+    expect(atUrl).toMatch(/^https:\/\/wa\.me\/380630792000\?text=/);
   });
 });
