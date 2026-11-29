@@ -275,3 +275,59 @@ export function buildBicycleInquiryUrl(whatsappNumber: string, leadId?: string):
   return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
+export type ParcelDirection = "ua-de" | "de-ua" | "ua-at" | "at-ua";
+
+export type ParcelInquiryInput = {
+  direction: ParcelDirection;
+  originPlace: string;
+  destinationPlace: string;
+  packageCount: number;
+  weightOrSize?: string;
+  description: string;
+};
+
+const parcelDirectionLabels: Record<ParcelDirection, string> = {
+  "ua-de": "Україна → Німеччина",
+  "de-ua": "Німеччина → Україна",
+  "ua-at": "Україна → Австрія",
+  "at-ua": "Австрія → Україна",
+};
+
+export function resolveParcelDesk(direction: ParcelDirection): Desk | undefined {
+  const deskId = direction === "ua-at" || direction === "at-ua" ? "koval-at" : "koval-de";
+  return getDesk("koval", deskId);
+}
+
+export function buildParcelInquiryMessage(input: ParcelInquiryInput, leadId: string): string {
+  const lines = [
+    "Добрий день! Хочу уточнити передачу посилки.",
+    "",
+    `Посилка (${parcelDirectionLabels[input.direction]})`,
+    `Звідки: ${input.originPlace.trim()}`,
+    `Куди: ${input.destinationPlace.trim()}`,
+    `Кількість пакунків: ${input.packageCount}`,
+  ];
+  if (input.weightOrSize?.trim()) {
+    lines.push(`Вага / розміри: ${input.weightOrSize.trim()}`);
+  }
+  lines.push(
+    `Вміст: ${input.description.trim()}`,
+    "",
+    "Підкажіть, будь ласка, чи зможете прийняти це відправлення, актуальний спосіб передачі та орієнтовну вартість.",
+    "Це запит про посилку, а не підтвердження приймання чи доставки.",
+    "Джерело: UARoute",
+    `Сторінка: ${absoluteUrl("/packages/")}`,
+    `Код: ${leadId}`,
+  );
+  return lines.join("\n");
+}
+
+export function buildParcelInquiryUrl(input: ParcelInquiryInput, leadId: string): string {
+  const desk = resolveParcelDesk(input.direction);
+  if (desk && /^\d{8,15}$/.test(desk.whatsapp)) {
+    const message = buildParcelInquiryMessage(input, leadId);
+    return `https://wa.me/${desk.whatsapp}?text=${encodeURIComponent(message)}`;
+  }
+  return "https://www.4k-koval.com/packages";
+}
+

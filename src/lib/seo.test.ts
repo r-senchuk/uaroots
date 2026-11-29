@@ -227,12 +227,13 @@ describe("priority route entities and sitemap", () => {
     }
   });
 
-  it("keeps the 27 approved sitemap URLs and omits ineffective hints", () => {
+  it("keeps the 28 approved sitemap URLs and omits ineffective hints", () => {
     const entries = sitemap();
     const expectedUrls = [
       "https://uaroute.com/",
       "https://uaroute.com/routes/",
       "https://uaroute.com/about/",
+      "https://uaroute.com/packages/",
       "https://uaroute.com/imprint/",
       "https://uaroute.com/privacy/",
       "https://uaroute.com/guides/perevezennya-velosypeda/",
@@ -261,7 +262,7 @@ describe("priority route entities and sitemap", () => {
       ].map((slug) => `https://uaroute.com/routes/${slug}/`),
     ].sort();
 
-    expect(entries).toHaveLength(27);
+    expect(entries).toHaveLength(28);
     expect(entries.map(({ url }) => url).sort()).toEqual(expectedUrls);
     const hubDates = new Map(entries.filter(({ url }) => url.includes("/cities/")).map(({ url, lastModified }) => [url, lastModified]));
     expect(hubDates).toEqual(new Map([

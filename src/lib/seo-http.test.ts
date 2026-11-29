@@ -26,7 +26,7 @@ function request(uri: string, options: {
 }
 
 const documents = [
-  "/", "/routes/", "/about/", "/imprint/", "/privacy/",
+  "/", "/routes/", "/about/", "/packages/", "/imprint/", "/privacy/",
   "/guides/perevezennya-velosypeda/",
   "/routes/lviv-hannover/", "/routes/lviv-celle/", "/routes/ivano-frankivsk-wolfsburg/",
   "/routes/ivano-frankivsk-hannover/",
@@ -39,7 +39,7 @@ const documents = [
 ];
 
 describe("CloudFront SEO viewer request policy v1", () => {
-  it("contains only the 27 public sitemap documents and two known editorial documents", () => {
+  it("contains only the 28 public sitemap documents and two known editorial documents", () => {
     const block = artifact.match(/var SEO_DOCUMENTS = \{([\s\S]*?)\n\};/)?.[1] ?? "";
     const keys = [...block.matchAll(/^\s*"([^"]+)":/gm)].map(([, path]) => path);
     expect(keys).toEqual(documents);
@@ -91,9 +91,9 @@ describe("CloudFront SEO viewer request policy v1", () => {
     expect(celleResponse.querystring).toBe(celleFlight.querystring);
   });
 
-  it("redirects the five legacy paths and their slash, index, GET, and HEAD variants exactly", () => {
+  it("redirects the four legacy paths and their slash, index, GET, and HEAD variants exactly", () => {
     const map: Record<string, string> = {
-      contact: "/about/", contacts: "/about/", carriers: "/routes/", packages: "/about/", gallery: "/",
+      contact: "/about/", contacts: "/about/", carriers: "/routes/", gallery: "/",
     };
     for (const [slug, target] of Object.entries(map)) {
       for (const path of [`/${slug}`, `/${slug}/`, `/${slug}/index.html`]) {

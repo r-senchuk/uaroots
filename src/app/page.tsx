@@ -13,7 +13,7 @@ import { priorityOriginCityIds } from "@/data/discovery";
 import { listResolvedRoutes } from "@/data/queries";
 import { brandOrganizationLd, organizationLd, websiteLd, buildMetadata, travelPreviewImage } from "@/lib/seo";
 
-const title = "UARoute — поїздки мікроавтобусом між Україною та Німеччиною";
+const title = "З України до Німеччини й назад | UARoute";
 const description =
   "Оберіть міста для запиту перевізнику: Львів, Івано-Франківськ, Калуш, Стрий, Долина та Ганновер, Целле, Вольфсбург, Брауншвейг. Можливість поїздки й умови підтверджує перевізник.";
 

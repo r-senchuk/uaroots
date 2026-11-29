@@ -10,7 +10,7 @@ The exported former-URL pages are fallback HTML redirects, not HTTP redirects. T
 | --- | --- |
 | `/contact/`, `/contacts/` | `/about/` |
 | `/carriers/` | `/routes/` |
-| `/packages/` | `/about/` |
+| `/packages/` | Standalone `/packages/` page (P2 owner update 2026-11-29) |
 | `/gallery/` | `/` |
 | Unknown `/provider/:name` | Target after edge fix: 404 page with a `/routes/` link |
 

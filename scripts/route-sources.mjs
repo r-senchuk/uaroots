@@ -9,6 +9,7 @@ export const publicRoutes = [
   '/',
   '/routes',
   '/about',
+  '/packages',
   '/imprint',
   '/privacy',
   '/guides/perevezennya-velosypeda',
@@ -54,6 +55,7 @@ export const routeSources = {
   '/': ['src/app/page.tsx'],
   '/routes': ['src/app/routes/page.tsx', 'src/components/RouteList.tsx'],
   '/about': ['src/app/about/page.tsx'],
+  '/packages': ['src/app/packages/page.tsx', 'src/components/ParcelInquiryForm.tsx'],
   '/imprint': ['src/app/imprint/page.tsx'],
   '/privacy': ['src/app/privacy/page.tsx'],
   '/guides/perevezennya-velosypeda': [

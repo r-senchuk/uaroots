@@ -21,7 +21,7 @@ export const pilotRoutes = [
   { slug: "hannover-ivano-frankivsk", originId: "hannover", destinationId: "ivano-frankivsk", origin: "Ганновер", destination: "Івано-Франківськ", candidate: true },
 ];
 
-const sitePages = ["/", "/routes/", "/about/", "/imprint/", "/privacy/"];
+const sitePages = ["/", "/routes/", "/about/", "/packages/", "/imprint/", "/privacy/"];
 const guidePages = ["/guides/perevezennya-velosypeda/"];
 const cityHubs = [
   { slug: "lviv", name: "Львів", headingCity: "зі Львова", heading: "Поїздки зі Львова до Німеччини та назад", cityForms: ["Львів", "Львова"], crossHubs: ["/cities/ivano-frankivsk/", "/cities/celle/", "/cities/stryi/", "/cities/hannover/"], title: "Поїздки зі Львова до Німеччини та назад | UARoute", description: "Поїздки зі Львова до Німеччини та назад: вибір міста, поради про місце зустрічі, доїзд до посадки й подальшу дорогу. Уточніть умови у перевізника.", cardSlugs: ["lviv-hannover", "lviv-celle", "celle-lviv"], destinations: [["Шверін", "Schwerin"], ["Люнебург", "Lüneburg"], ["Любек", "Lübeck"], ["Целле", "Celle"], ["Вольфсбург", "Wolfsburg"], ["Брауншвейг", "Braunschweig"]] },
@@ -104,7 +104,6 @@ const legacyRedirects = [
   ["contact", "/about/"],
   ["contacts", "/about/"],
   ["carriers", "/routes/"],
-  ["packages", "/about/"],
   ["gallery", "/"],
 ];
 const candidatePracticalTerms = {
@@ -687,6 +686,18 @@ export function inspectExport(root = join(process.cwd(), "out")) {
     if (!text.includes("Crew Bravo") || !/бренд/i.test(text)) errors.push(`${pagePath} must explain Crew Bravo's role as a brand`);
   }
 
+  const packagesHtml = pages.get("/packages/") ?? "";
+  if (packagesHtml) {
+    const packagesHeading = packagesHtml.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? "";
+    if (!/[А-Яа-яІіЇїЄєҐґ]/u.test(plainText(packagesHeading))) errors.push("/packages/ needs a Ukrainian H1");
+    if (/долин/iu.test(plainText(packagesHtml))) {
+      errors.push("/packages/ must not mention Dolyna as the Nova Poshta handover city");
+    }
+    if (/(?:"|&quot;)@type(?:"|&quot;)\s*:\s*(?:"|&quot;)(?:Offer|Product)(?:"|&quot;)/i.test(packagesHtml)) {
+      errors.push("/packages/ must not include Offer or Product structured data");
+    }
+  }
+
   for (const { slug } of pilotRoutes.filter(({ candidate }) => candidate)) {
     const routeHtml = pages.get(`/routes/${slug}/`) ?? "";
     for (const indexHtml of [homeHtml, routeIndexHtml]) {
@@ -830,7 +841,7 @@ export function inspectExport(root = join(process.cwd(), "out")) {
       .sort();
     const actual = [...locations].sort();
     if (actual.length !== expected.length || actual.some((location, index) => location !== expected[index])) {
-      errors.push("sitemap.xml must contain exactly the five public pages, dedicated bicycle guide, five selected city hubs, and sixteen commercial routes");
+      errors.push("sitemap.xml must contain exactly the six public pages, dedicated bicycle guide, five selected city hubs, and sixteen commercial routes");
     }
     const expectedLastmod = new Map(Object.entries(cityHubResources).map(([slug, content]) => [canonicalUrl(`/cities/${slug}/`), content.contentUpdatedAt]));
     for (const entry of entries) {

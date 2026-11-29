@@ -69,7 +69,7 @@ Need Node 24.22.3+ (Node 24 line) or Node 26+; CI follows `.nvmrc`. TypeScript 6
 - Historical CRA source is absent from this checkout; do not recreate `legacy/` during routine work. Any recovered rollback source stays frozen.
 - `new_design/` and `Route Planner Pro/` — gitignored Lovable specs; not a source of truth; do not deploy
 
-Public URLs: `/`, `/routes/`, `/routes/[slug]/`, `/about/`. HTML redirects: `/contact/`, `/contacts/` → `/about/`; `/carriers/` → `/routes/`; `/packages/` → `/about/`; `/gallery/` → `/`.
+Public URLs: `/`, `/routes/`, `/routes/[slug]/`, `/cities/[slug]/`, `/packages/`, `/about/`, `/guides/perevezennya-velosypeda/`, `/imprint/`, `/privacy/`. HTML redirects: `/contact/`, `/contacts/` → `/about/`; `/carriers/` → `/routes/`; `/gallery/` → `/`.
 
 ## Hard rules
 

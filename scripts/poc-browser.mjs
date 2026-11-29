@@ -514,7 +514,7 @@ async function run() {
       }
       const redirects = [
         ["/contact/", "/about/"], ["/contacts/", "/about/"], ["/carriers/", "/routes/"],
-        ["/packages/", "/about/"], ["/gallery/", "/"],
+        ["/gallery/", "/"],
       ];
       for (const [from, to] of redirects) {
         await mobile.goto(`${uarouteOrigin}${from}`, { waitUntil: "domcontentloaded" });
@@ -676,6 +676,38 @@ async function run() {
         await assertNoHorizontalOverflow(mobile, `Ivano-Frankivsk ↔ Hannover ${reverse ? "reverse" : "outbound"}`, result);
       }
       return { directions: 2, routePages: ["ivano-frankivsk-hannover", "hannover-ivano-frankivsk"] };
+    });
+
+    await runCheck("packages page P2 SEO copy, DE/AT WhatsApp parcel handoffs, and zero PII storage", async () => {
+      await mobile.goto(`${uarouteOrigin}/packages/`, { waitUntil: "domcontentloaded" });
+      await mobile.waitForLoadState("networkidle");
+      const h1Text = await mobile.locator("h1").innerText();
+      ensure(h1Text.includes("Посилки та передачі"), `Unexpected /packages/ H1: ${h1Text}`);
+      const mainText = await mobile.locator("main, section").allInnerTexts();
+      ensure(!/долин/iu.test(mainText.join(" ")), "/packages/ must not mention Dolyna as the Nova Poshta handover town");
+      await assertNoHorizontalOverflow(mobile, "mobile packages 375px", result);
+
+      await mobile.locator("#parcel-direction").selectOption("ua-de");
+      await mobile.locator("#parcel-origin").fill("Львів");
+      await mobile.locator("#parcel-destination").fill("Ганновер");
+      await mobile.locator("#parcel-count").selectOption("2");
+      await mobile.locator("#parcel-weight").fill("10 кг");
+      await mobile.locator("#parcel-description").fill("Велосипед розібраний");
+      await mobile.getByRole("button", { name: "Уточнити посилку в WhatsApp", exact: true }).click();
+      const deOpened = await captureOpenedUrl(mobile);
+      ensure(deOpened && new URL(deOpened).pathname === "/380509786330", `DE parcel desk mismatch: ${deOpened}`);
+      const deText = new URL(deOpened).searchParams.get("text") ?? "";
+      ensure(deText.includes("Посилка (Україна → Німеччина)") && deText.includes("Велосипед розібраний") && /Код: UR-[A-Z2-9]{10}/.test(deText), "DE parcel message incomplete");
+
+      await mobile.locator("#parcel-direction").selectOption("ua-at");
+      await mobile.locator("#parcel-destination").fill("Відень");
+      await mobile.getByRole("button", { name: "Уточнити посилку в WhatsApp", exact: true }).click();
+      const atOpened = await captureOpenedUrl(mobile);
+      ensure(atOpened && new URL(atOpened).pathname === "/380630792000", `AT parcel desk mismatch: ${atOpened}`);
+
+      const storageState = await mobile.evaluate(() => JSON.stringify([window.__uarouteEvents ?? [], { ...localStorage, ...sessionStorage }]));
+      ensure(!storageState.includes("Велосипед розібраний"), "Parcel form text leaked into analytics or browser storage");
+      return { deDesk: "380509786330", atDesk: "380630792000", zeroPii: true };
     });
 
     await runCheck("about page shows P1 carrier-neutral parcel block without UTM tracking", async () => {

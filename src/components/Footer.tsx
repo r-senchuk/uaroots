@@ -34,6 +34,11 @@ export function Footer() {
               </Link>
             </li>
             <li className="rule-hair">
+              <Link href="/packages/" className="block py-3 text-sm hover:text-primary">
+                Посилки та передачі
+              </Link>
+            </li>
+            <li className="rule-hair">
               <Link href="/guides/perevezennya-velosypeda/" className="block py-3 text-sm hover:text-primary">
                 Перевезення велосипеда
               </Link>

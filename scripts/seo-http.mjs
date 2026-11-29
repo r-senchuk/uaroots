@@ -3,7 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
-const mainDocuments = ["/", "/routes/", "/about/", "/imprint/", "/privacy/"];
+const mainDocuments = ["/", "/routes/", "/about/", "/packages/", "/imprint/", "/privacy/"];
 const guideDocuments = ["/guides/perevezennya-velosypeda/"];
 const commercialSlugs = [
   "lviv-hannover", "lviv-celle", "ivano-frankivsk-wolfsburg", "dolyna-celle", "celle-dolyna",
@@ -13,7 +13,7 @@ const commercialSlugs = [
 ];
 const editorialSlugs = ["lviv-hamburg", "lviv-berlin"];
 const citySlugs = ["lviv", "ivano-frankivsk", "celle", "stryi", "hannover"];
-const legacy = [["contact", "/about/"], ["contacts", "/about/"], ["carriers", "/routes/"], ["packages", "/about/"], ["gallery", "/"]];
+const legacy = [["contact", "/about/"], ["contacts", "/about/"], ["carriers", "/routes/"], ["gallery", "/"]];
 const maxBodyBytes = 512 * 1024;
 
 function assert(condition, message) {
