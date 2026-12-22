@@ -20,12 +20,22 @@ export function removeAnalyticsCookies(): void {
   }
 }
 
+/** Block queued tag requests during the outgoing document's withdrawal reload. */
+function blockExternalAnalyticsOnUnload(): void {
+  if (typeof document === "undefined" || !document.head) return;
+  const policy = document.createElement("meta");
+  policy.httpEquiv = "Content-Security-Policy";
+  policy.content = "connect-src 'self'; img-src 'self' data: blob:; frame-src 'self'";
+  document.head.append(policy);
+}
+
 /** Close the adapter synchronously; a fresh denied document removes collectors. */
 export function applyAnalyticsConsent(requested: boolean): void {
   const { enabled, measurementId } = analyticsConfiguration();
   const accepted = enabled && requested;
   const reloadRequired = !accepted && window.__uarouteAnalyticsConsent === true;
   window.__uarouteAnalyticsConsent = accepted;
+  if (reloadRequired) blockExternalAnalyticsOnUnload();
   if (!accepted) {
     window.__uarouteAnalyticsProviderReady = false;
     removeAnalyticsCookies();

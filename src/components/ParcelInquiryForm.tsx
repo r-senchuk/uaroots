@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 
 import { WhatsAppIcon } from "@/components/brand/WhatsAppIcon";
+import { track } from "@/lib/analytics";
 import { buildParcelInquiryUrl, createLeadId, type ParcelDirection } from "@/lib/whatsapp";
 
 const directionOptions: { value: ParcelDirection; label: string; originHint: string; destinationHint: string }[] = [
@@ -67,6 +68,11 @@ export function ParcelInquiryForm() {
     }
 
     setErrors({});
+    track("parcel_inquiry_click", {
+      direction,
+      ctaLocation: "parcel_form",
+      targetPath: "/packages/",
+    });
     const targetUrl = buildParcelInquiryUrl(
       {
         direction,
