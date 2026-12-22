@@ -430,4 +430,38 @@ describe("analytics privacy boundary", () => {
     track("page_view");
     expect(window.__uarouteAnalyticsPageLocation).toBe("https://uaroute.com/about/");
   });
+
+  it("allows /packages/ and tracks zero-PII parcel_inquiry_click without free text or contacts", () => {
+    expect(canonicalLandingPath("/packages")).toBe("/packages/");
+    expect(canonicalLandingPath("/packages/")).toBe("/packages/");
+
+    const location = { origin: "https://uaroute.com", pathname: "/packages/", search: "" };
+    vi.stubGlobal("window", {
+      location,
+      __uarouteEvents: [],
+      __uarouteAnalyticsConsent: false,
+    });
+    track("parcel_inquiry_click", {
+      direction: "ua-de",
+      ctaLocation: "parcel_form",
+      targetPath: "/packages/",
+      originPlace: "Lviv Street 1",
+      description: "private laptop box",
+      weightOrSize: "10 kg",
+      phone: "+380501234567",
+    } as never);
+
+    expect(window.__uarouteEvents?.[0]).toMatchObject({
+      event: "parcel_inquiry_click",
+      direction: "ua-de",
+      ctaLocation: "parcel_form",
+      targetPath: "/packages/",
+      landingPage: "/packages/",
+    });
+    const serialized = JSON.stringify(window.__uarouteEvents?.[0]);
+    expect(serialized).not.toContain("Lviv Street 1");
+    expect(serialized).not.toContain("private laptop box");
+    expect(serialized).not.toContain("10 kg");
+    expect(serialized).not.toContain("+380501234567");
+  });
 });

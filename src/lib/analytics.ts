@@ -23,7 +23,8 @@ export type AnalyticsEvent =
   | "booking_intent"
   | "whatsapp_click"
   | "koval_site_click"
-  | "related_route_click";
+  | "related_route_click"
+  | "parcel_inquiry_click";
 
 const approvedEvents = new Set<AnalyticsEvent>([
   "page_view",
@@ -33,9 +34,18 @@ const approvedEvents = new Set<AnalyticsEvent>([
   "whatsapp_click",
   "koval_site_click",
   "related_route_click",
+  "parcel_inquiry_click",
 ]);
 
-export type CtaLocation = (typeof ctaLocations)[number];
+export type ParcelAnalyticsDirection = "ua-de" | "de-ua" | "ua-at" | "at-ua";
+const approvedParcelDirections = new Set<ParcelAnalyticsDirection>([
+  "ua-de",
+  "de-ua",
+  "ua-at",
+  "at-ua",
+]);
+
+export type CtaLocation = (typeof ctaLocations)[number] | "parcel_form";
 
 export type ConversionType = "whatsapp_inquiry" | "koval_site";
 
@@ -63,6 +73,7 @@ export type AnalyticsContext = {
   placement?: string;
   targetPath?: string;
   routeStatus?: "commercial" | "editorial";
+  direction?: ParcelAnalyticsDirection;
 };
 
 type TrackedEvent = AnalyticsContext & {
@@ -86,7 +97,7 @@ const approvedMediums = new Set<string>(
   Object.values(acquisitionChannels).flat(),
 );
 const approvedCampaigns = new Set<string>(acquisitionCampaigns);
-const approvedCtaLocations = new Set<CtaLocation>(ctaLocations);
+const approvedCtaLocations = new Set<CtaLocation>([...ctaLocations, "parcel_form"]);
 const approvedConversionTypes = new Set<ConversionType>(["whatsapp_inquiry", "koval_site"]);
 const cityIds = new Set(cities.map((city) => city.id));
 const routeSlugs = new Set(routes.map((route) => route.slug));
@@ -166,6 +177,7 @@ export function canonicalLandingPath(pathname: string): string | undefined {
   if (pathname === "/imprint" || pathname === "/imprint/") return "/imprint/";
   if (pathname === "/privacy" || pathname === "/privacy/") return "/privacy/";
   if (pathname === "/routes" || pathname === "/routes/") return "/routes/";
+  if (pathname === "/packages" || pathname === "/packages/") return "/packages/";
   if (pathname === "/guides/perevezennya-velosypeda" || pathname === "/guides/perevezennya-velosypeda/") {
     return "/guides/perevezennya-velosypeda/";
   }
@@ -282,6 +294,12 @@ export function sanitizeAnalyticsContext(context: Record<string, unknown>): Anal
   if (isSafePath(context.targetPath)) safe.targetPath = context.targetPath;
   if (context.routeStatus === "commercial" || context.routeStatus === "editorial") {
     safe.routeStatus = context.routeStatus;
+  }
+  if (
+    typeof context.direction === "string" &&
+    approvedParcelDirections.has(context.direction as ParcelAnalyticsDirection)
+  ) {
+    safe.direction = context.direction as ParcelAnalyticsDirection;
   }
   return safe;
 }

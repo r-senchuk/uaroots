@@ -15,13 +15,29 @@ describe("analytics withdrawal", () => {
     expect(window.__uarouteAnalyticsConsent).toBe(true);
   });
   it("revokes synchronously and reloads only once without requiring localStorage", () => {
+    const policy = { httpEquiv: "", content: "" };
+    const append = vi.fn();
+    const createElement = vi.fn(() => policy);
+    vi.stubGlobal("document", {
+      cookie: "",
+      createElement,
+      head: { append },
+    });
+    Object.assign(window.location, { hostname: "uaroute.com", pathname: "/routes/" });
     applyAnalyticsConsent(true);
+    expect(append).not.toHaveBeenCalled();
     window.__uarouteAnalyticsProviderReady = true;
     applyAnalyticsConsent(false); applyAnalyticsConsent(false);
     expect(window.__uarouteAnalyticsConsent).toBe(false);
     expect(window.__uarouteAnalyticsProviderReady).toBe(false);
     expect((window as unknown as Record<string, unknown>)["ga-disable-G-TEST123456"]).toBe(true);
+    expect(createElement).toHaveBeenCalledExactlyOnceWith("meta");
+    expect(append).toHaveBeenCalledExactlyOnceWith({
+      httpEquiv: "Content-Security-Policy",
+      content: "connect-src 'self'; img-src 'self' data: blob:; frame-src 'self'",
+    });
     expect(window.location.reload).toHaveBeenCalledOnce();
+    expect(append).toHaveBeenCalledBefore(vi.mocked(window.location.reload));
   });
   it("cannot grant consent while the build configuration is disabled", () => {
     vi.stubEnv("NEXT_PUBLIC_ANALYTICS_ENABLED", "false");
